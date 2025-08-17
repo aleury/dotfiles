@@ -1,0 +1,5 @@
+command = /opt/homebrew/bin/fish --login --interactive
+font-size = 16
+keybind = shift+enter=text:\n
+theme = catppuccin-mocha
+window-save-state = always
