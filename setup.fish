@@ -1,14 +1,20 @@
 #!/usr/bin/env fish
 
-set DOTFILES_DIR (dirname (status --current-filename))
+set DOTFILES_DIR $PWD
 
 function main
     echo "Dotfiles Setup"
     echo "=============="
     echo ""
 
+
     setup_fish
     install_brew_packages
+
+    # Reload Fish to get new PATH
+    echo "🔄 Reloading Fish configuration..."
+    source $DOTFILES_DIR/fish/config.fish
+
     configure_tools
 
     echo ""
@@ -38,7 +44,7 @@ function setup_fish
     end
 
     # Create symlink
-    mkdir -p ~/.config/fish
+    # mkdir -p ~/.config/fish
     ln -s $fish_source_path $fish_config_path
     echo "  ✓ Linked $fish_config_path"
 end
@@ -60,13 +66,13 @@ function configure_tools
     # mise
     if type -q mise
         echo "  Setting up mise..."
-        mise activate fish > ~/.config/fish/conf.d/mise.fish
+        mise activate fish > $DOTFILES_DIR/fish/conf.d/mise.fish
     end
 
     # uv
     if type -q uv
         echo "  Setting up uv..."
-        uv generate-shell-completion fish > $HOME/.config/fish/conf.d/uv.fish
+        uv generate-shell-completion fish > $DOTFILES_DIR/fish/conf.d/uv.fish
     end
 
     # Add more tool configs here

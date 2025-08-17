@@ -13,8 +13,8 @@ conf.d/local/
 
 # Tool-generated files (examples)
 fish/conf.d/uv.env.fish
-fish/conf.d/mise*.fish
-fish/conf.d/nvm*.fish
+fish/conf.d/uv.fish
+fish/conf.d/mise.fish
 
 # Backup files
 *.backup
