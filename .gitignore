@@ -1,0 +1,25 @@
+# Fish shell
+fish_variables
+fish_history
+fish_read_history
+fishd.*
+fish_plugins
+
+# Local/private configurations
+*local.fish
+*private.fish
+*secret.fish
+conf.d/local/
+
+# Tool-generated files (examples)
+fish/conf.d/uv.env.fish
+fish/conf.d/mise*.fish
+fish/conf.d/nvm*.fish
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# OS files
+.DS_Store
