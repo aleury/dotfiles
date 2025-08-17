@@ -18,7 +18,7 @@ brew install fish git
 git clone https://github.com/aleury/dotfiles.git $HOME/dotfiles
 ```
 
-### Setup dotfiles
+### Run setup
 
 ```shell
 ./setup.fish
