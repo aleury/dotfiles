@@ -16,16 +16,6 @@ if test -d "/usr/local/go"
 end
 
 # ===== Tool Initializations =====
-# Mise
-if type -q mise
-    mise activate fish | source
-end
-
-# Direnv
-if type -q direnv
-    direnv hook fish | source
-end
-
 # Claude Code
 fish_add_path "$HOME/.claude/local"
 

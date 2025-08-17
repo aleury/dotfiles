@@ -11,12 +11,6 @@ function main
     setup_ghostty
     install_brew_packages
 
-    # Reload Fish to get new PATH
-    echo "🔄 Reloading Fish configuration..."
-    source $DOTFILES_DIR/fish/config.fish
-
-    configure_tools
-
     echo ""
     echo "✨ All done! Run 'exec fish' to reload."
 end
@@ -66,30 +60,6 @@ function install_brew_packages
     end
 
     brew bundle --file="$DOTFILES_DIR/Brewfile"
-end
-
-function configure_tools
-    echo "🔧 Configuring tools..."
-
-    # mise
-    if type -q mise
-        echo "  Setting up mise..."
-        mise activate fish > $DOTFILES_DIR/fish/conf.d/mise.fish
-    end
-
-    # uv
-    if type -q uv
-        echo "  Setting up uv..."
-        uv generate-shell-completion fish > $DOTFILES_DIR/fish/conf.d/uv.fish
-    end
-
-    # cargo
-    if type -q cargo
-        echo "  Setting up cargo..."
-        cp $HOME/.cargo/env.fish $DOTFILES_DIR/fish/conf.d/cargo.fish
-    end
-
-    # Add more tool configs here
 end
 
 main
