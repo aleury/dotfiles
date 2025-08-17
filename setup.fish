@@ -83,6 +83,12 @@ function configure_tools
         uv generate-shell-completion fish > $DOTFILES_DIR/fish/conf.d/uv.fish
     end
 
+    # cargo
+    if type -q cargo
+        echo "  Setting up cargo..."
+        cp $HOME/.cargo/env.fish $DOTFILES_DIR/fish/conf.d/cargo.fish
+    end
+
     # Add more tool configs here
 end
 
