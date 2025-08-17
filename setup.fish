@@ -71,3 +71,5 @@ function configure_tools
 
     # Add more tool configs here
 end
+
+main
