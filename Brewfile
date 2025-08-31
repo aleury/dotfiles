@@ -12,6 +12,7 @@ brew "uv"
 # Development Tools
 brew "git"
 brew "gh"        # GitHub CLI
+brew "jj"        # Jujutsu VCS
 brew "neovim"
 brew "direnv"
 brew "fzf"       # Fuzzy finder
