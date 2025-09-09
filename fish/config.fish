@@ -93,7 +93,7 @@ if status is-interactive
     abbr --add .... 'cd ../../..'
 
     # Claude Code
-    alias claude="$HOME/.claude/local/claude"
+    alias claude="~/.claude/local/claude"
 
     # Docker shortcuts
     abbr --add dc 'docker compose'
