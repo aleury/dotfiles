@@ -4,7 +4,7 @@ set -gx ERL_FLAGS "-kernel shell_history enabled"
 set -gx LESS "-R"
 set -gx CLICOLOR 1
 
-# ===== Path Configuration =====
+# ===== Path Configuration ====
 fish_add_path "$HOME/.local/bin"
 
 if test -d "/usr/local/go"
@@ -38,6 +38,20 @@ end
 function efish
    echo "editing config.fish"
    nvim $HOME/.config/fish/config.fish
+end
+
+function fetch_latest_dump
+    set dump_dir "$HOME/code/backups/"
+    set dump_src "gs://coherentpath-stg-sql-bak/sql/"
+
+    # Create dump directory if it doesn't exist
+    mkdir -p $dump_dir
+
+    set latest_dump (gsutil ls $dump_src | tail -n 1)
+
+    echo "Fetching latest dump: $latest_dump"
+
+    gsutil cp $latest_dump $dump_dir
 end
 
 function import_latest_dump
@@ -110,8 +124,8 @@ if status is-interactive
     abbr --add gcm 'git checkout main'
 
     # Projects
-    abbr --add mlth 'cd ~/code/coherentpath'
-    abbr --add mlth2 'cd ~/code/coherentpath'
+    abbr --add mlth 'cd ~/code/monolith'
+    abbr --add mlth2 'cd ~/code/monolith2'
     abbr --add llama 'cd ~/code/llama'
     abbr --add nemo 'cd ~/code/nemo'
 
