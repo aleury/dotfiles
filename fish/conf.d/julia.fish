@@ -1,3 +1,3 @@
-if not contains /Users/adameury/.juliaup/bin $PATH
-    set -gx PATH /Users/adameury/.juliaup/bin $PATH
+if not contains "$HOME/.juliaup/bin" $PATH
+    set -gx PATH "$HOME/.juliaup/bin" $PATH
 end

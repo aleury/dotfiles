@@ -27,6 +27,7 @@ The `setup.fish` script handles:
 1. Creating symlinks (with automatic backup of existing configs)
 2. Installing Homebrew packages from Brewfile
 3. Generating tool-specific configurations (mise, uv)
+4. Installing the Blood toolchain into `~/.blood` (its PATH entry is in `fish/conf.d/blood.fish`)
 
 ## Important Notes
 

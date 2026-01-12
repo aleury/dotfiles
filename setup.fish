@@ -11,6 +11,7 @@ function main
     setup_ghostty
     setup_starship
     install_brew_packages
+    install_blood
 
     echo ""
     echo "✨ All done! Run 'exec fish' to reload."
@@ -65,6 +66,26 @@ function install_brew_packages
     end
 
     brew bundle --file="$DOTFILES_DIR/Brewfile"
+end
+
+function install_blood
+    echo "Installing Blood..."
+
+    if test -x "$HOME/.blood/bin/blood"
+        echo "  ✓ Already installed (update with 'blood update')"
+        return 0
+    end
+
+    set installer (mktemp)
+    curl -fsSL -o $installer https://github.com/anomalyco/blood/raw/HEAD/tools/install/install.sh
+    and sh $installer
+    set result $status
+    rm -f $installer
+
+    if test $result -ne 0
+        echo "  ❌ Blood install failed!"
+        return 1
+    end
 end
 
 main

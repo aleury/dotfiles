@@ -1,3 +1,3 @@
-if not contains /Users/adameury/.opencode/bin $PATH
-    set -gx PATH /Users/adameury/.opencode/bin $PATH
+if not contains "$HOME/.opencode/bin" $PATH
+    set -gx PATH "$HOME/.opencode/bin" $PATH
 end

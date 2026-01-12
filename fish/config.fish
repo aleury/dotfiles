@@ -4,7 +4,7 @@ set -gx ERL_FLAGS "-kernel shell_history enabled"
 set -gx LESS "-R"
 set -gx CLICOLOR 1
 
-# ===== Path Configuration ====
+# ===== Path Configuration =====
 fish_add_path "$HOME/.local/bin"
 
 if test -d "/usr/local/go"
@@ -15,7 +15,7 @@ end
 
 # ===== Tool Initializations =====
 # Claude Code
-fish_add_path "$HOME/.claude/local"
+# fish_add_path "$HOME/.claude/local"
 
 # Google Cloud SDK
 if test -f "$HOME/google-cloud-sdk/path.fish.inc"
@@ -47,11 +47,11 @@ function fetch_latest_dump
     # Create dump directory if it doesn't exist
     mkdir -p $dump_dir
 
-    set latest_dump (gsutil ls $dump_src | tail -n 1)
+    set latest_dump (PYTHONWARNINGS="ignore::DeprecationWarning" gcloud storage ls $dump_src | tail -n 1)
 
     echo "Fetching latest dump: $latest_dump"
 
-    gsutil cp $latest_dump $dump_dir
+     PYTHONWARNINGS="ignore::DeprecationWarning" gcloud storage cp $latest_dump $dump_dir
 end
 
 function import_latest_dump
@@ -134,3 +134,10 @@ if status is-interactive
         starship init fish | source
     end
 end
+
+# Added by git-ai installer on Fri Jul 31 19:03:21 EDT 2026
+fish_add_path -g "$HOME/.git-ai/bin"
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "$HOME/.local/bin" $PATH

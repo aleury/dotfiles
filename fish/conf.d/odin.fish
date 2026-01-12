@@ -1,3 +1,3 @@
-if not contains /Users/adameury/Odin $PATH
-    set -gx PATH /Users/adameury/Odin $PATH
+if not contains "$HOME/Odin" $PATH
+    set -gx PATH "$HOME/Odin" $PATH
 end
