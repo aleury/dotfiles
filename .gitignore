@@ -5,7 +5,13 @@ fish_read_history
 fishd.*
 fish_plugins
 
+# OrbStack-managed completion symlinks
+/fish/completions/docker.fish
+/fish/completions/kubectl.fish
+/fish/completions/orbctl.fish
+
 # Local/private configurations
+/fish/conf.d/laravel-cli.env.fish
 *local.fish
 *private.fish
 *secret.fish

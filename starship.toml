@@ -1,0 +1,21 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+
+# Replaces the default format, so only the modules listed here are shown.
+# Don't add $all: it would show the Git modules a second time alongside $vcs.
+format = "$username$hostname$directory$vcs$python$nodejs$golang$rust$cmd_duration$line_break$character"
+
+# Show jj info in repos that have both .jj and .git. Requires Starship 1.27.0+.
+[vcs]
+order = ["jj", "git", "..."]
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+
+[directory]
+truncation_length = 3
+
+[cmd_duration]
+min_time = 2000  # show for commands that take 2+ seconds

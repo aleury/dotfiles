@@ -9,6 +9,7 @@ function main
 
     setup_fish
     setup_ghostty
+    setup_starship
     install_brew_packages
 
     echo ""
@@ -49,6 +50,10 @@ end
 
 function setup_ghostty
     setup_symlink "Ghostty" "$DOTFILES_DIR/ghostty" "$HOME/.config/ghostty"
+end
+
+function setup_starship
+    setup_symlink "Starship" "$DOTFILES_DIR/starship.toml" "$HOME/.config/starship.toml"
 end
 
 function install_brew_packages

@@ -92,9 +92,6 @@ if status is-interactive
     abbr --add ... 'cd ../..'
     abbr --add .... 'cd ../../..'
 
-    # Claude Code
-    alias claude="~/.claude/local/claude"
-
     # Docker shortcuts
     abbr --add dc 'docker compose'
     abbr --add dcu 'docker compose up -d'
@@ -119,4 +116,9 @@ if status is-interactive
     abbr --add mlth2 'cd ~/code/coherentpath'
     abbr --add llama 'cd ~/code/llama'
     abbr --add nemo 'cd ~/code/nemo'
+
+    # Prompt
+    if type -q starship
+        starship init fish | source
+    end
 end
