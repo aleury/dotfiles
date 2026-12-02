@@ -1,5 +1,3 @@
-/opt/homebrew/bin/brew shellenv | source
-
 # ===== Environment Variables =====
 set -gx EDITOR "zed"
 set -gx ERL_FLAGS "-kernel shell_history enabled"
