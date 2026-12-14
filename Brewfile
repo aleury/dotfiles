@@ -11,7 +11,6 @@ brew "uv"
 
 # Development Tools
 brew "coreutils"
-brew "emacs-plus"
 brew "fd"
 brew "git"
 brew "gh"        # GitHub CLI
